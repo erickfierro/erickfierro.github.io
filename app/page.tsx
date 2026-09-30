@@ -57,7 +57,7 @@ function HomeContent() {
     fetch("/github-repos.json")
       .then((r) => r.json())
       .then((data: GitHubRepo[]) => { if (data.length > 0) setGithubRepos(data) })
-      .catch(() => {})
+      .catch(() => { })
   }, [])
 
   useEffect(() => {
@@ -138,9 +138,8 @@ function HomeContent() {
             <button
               key={section}
               onClick={() => document.getElementById(section)?.scrollIntoView({ behavior: "smooth" })}
-              className={`w-2 h-8 rounded-full transition-all duration-500 ${
-                activeSection === section ? "bg-foreground" : "bg-muted-foreground/30 hover:bg-muted-foreground/60"
-              }`}
+              className={`w-2 h-8 rounded-full transition-all duration-500 ${activeSection === section ? "bg-foreground" : "bg-muted-foreground/30 hover:bg-muted-foreground/60"
+                }`}
               aria-label={`${t.navigateTo} ${section}`}
             />
           ))}
@@ -206,7 +205,7 @@ function HomeContent() {
               <div className="space-y-4">
                 <div className="text-sm text-muted-foreground font-mono">{t.focus}</div>
                 <div className="flex flex-wrap gap-2">
-                  {["COBOL (Online/Batch)", "JCL", "IBM DB2", "VSAM", "z/OS (ISPF)", "CICS", "SQL", "Java", "Git"].map((skill) => (
+                  {["COBOL (Online/Batch)", "JCL", "IBM DB2", "Oracle", "VSAM", "z/OS", "CICS", "SQL", "Java", "Git", "Linux", "Control-M"].map((skill) => (
                     <span
                       key={skill}
                       className="px-3 py-1 text-xs border border-border rounded-full hover:border-muted-foreground/50 transition-colors duration-300"
@@ -281,21 +280,21 @@ function HomeContent() {
             <div className="grid gap-6 sm:gap-8 md:grid-cols-2 auto-rows-fr">
               {(githubRepos.length > 0
                 ? githubRepos.map((repo) => ({
-                    key: repo.url,
-                    url: repo.url,
-                    date: formatRepoDate(repo.updatedAt),
-                    language: repo.language,
-                    title: formatRepoName(repo.name),
-                    description: repo.description,
-                  }))
+                  key: repo.url,
+                  url: repo.url,
+                  date: formatRepoDate(repo.updatedAt),
+                  language: repo.language,
+                  title: formatRepoName(repo.name),
+                  description: repo.description,
+                }))
                 : t.projects.map((project) => ({
-                    key: project.url,
-                    url: project.url,
-                    date: project.date,
-                    language: project.language,
-                    title: project.title,
-                    description: project.description,
-                  }))
+                  key: project.url,
+                  url: project.url,
+                  date: project.date,
+                  language: project.language,
+                  title: project.title,
+                  description: project.description,
+                }))
               ).map((project) => (
                 <a
                   key={project.key}

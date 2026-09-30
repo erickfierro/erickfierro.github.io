@@ -23,15 +23,15 @@ export const translations = {
         year: "2026",
         role: "COBOL Developer",
         company: "Nuek",
-        description: "Development of COBOL applications (Online and Batch). Efficient management of large data volumes using VSAM files and process automation via JCL in an IBM environment.",
-        stack: ["COBOL", "VSAM", "Mainframe", "SQL"]
+        description: "Design, development, and optimization of core COBOL applications on Unix/Linux environments. Automation of high-volume batch workflows and data processing using Shell scripting (.sh) and Control-M orchestration, integrated with relational databases (Oracle) and flat files.",
+        stack: ["COBOL", "Linux", "Shell", "Control-M", "Oracle", "SQL"]
       },
       {
         year: "2024",
         role: "COBOL Developer",
         company: "Banco de Bogotá",
         description: "Development of COBOL applications (Online and Batch). Efficient management of large data volumes using VSAM files and process automation via JCL in an IBM environment.",
-        stack: ["COBOL", "JCL", "CICS", "VSAM", "Mainframe", "Control-M"]
+        stack: ["COBOL", "JCL", "CICS", "VSAM", "Mainframe", "Control-M", "Git", "DB2"]
       },
       {
         year: "2022",
@@ -98,15 +98,15 @@ export const translations = {
         year: "2026",
         role: "COBOL Developer",
         company: "Nuek",
-        description: "Desarrollo de aplicaciones COBOL (Online y Batch). Gestión eficiente de grandes volúmenes de datos con archivos VSAM y automatización de procesos mediante JCL en entorno IBM.",
-        stack: ["COBOL", "VSAM", "Mainframe", "SQL"]
+        description: "Diseño, desarrollo y optimización de aplicaciones core en COBOL sobre entornos Unix/Linux. Automatización de flujos batch y procesamiento masivo de datos mediante scripts en Shell (.sh) y orquestación con Control-M, integrando bases de datos relacionales (Oracle) y archivos planos.",
+        stack: ["COBOL", "Linux", "Shell", "Control-M", "Oracle", "SQL"]
       },
       {
         year: "2024",
         role: "COBOL Developer",
         company: "Banco de Bogotá",
         description: "Desarrollo de aplicaciones COBOL (Online y Batch). Gestión eficiente de grandes volúmenes de datos con archivos VSAM y automatización de procesos mediante JCL en entorno IBM.",
-        stack: ["COBOL", "JCL", "CICS", "VSAM", "Mainframe", "Control-M"]
+        stack: ["COBOL", "JCL", "CICS", "VSAM", "Mainframe", "Control-M", "Git", "DB2"]
       },
       {
         year: "2022",

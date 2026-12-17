@@ -8,6 +8,8 @@ import { LanguageProvider, useLanguage } from "@/components/language-context"
 import { LanguageToggle } from "@/components/language-toggle"
 
 const THEME_STORAGE_KEY = "theme"
+const SECTION_IDS = ["intro", "work", "projects", "connect"] as const
+type SectionId = (typeof SECTION_IDS)[number]
 
 type GitHubRepo = {
   name: string
@@ -49,7 +51,7 @@ function formatRepoDate(iso: string): string {
 
 function HomeContent() {
   const [isDark, setIsDark] = useState(true)
-  const [activeSection, setActiveSection] = useState("")
+  const [activeSection, setActiveSection] = useState<SectionId>("intro")
   const [githubRepos, setGithubRepos] = useState<GitHubRepo[]>([])
   const sectionsRef = useRef<(HTMLElement | null)[]>([])
   const { t } = useLanguage()
@@ -78,11 +80,11 @@ function HomeContent() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("animate-fade-in-up")
-            setActiveSection(entry.target.id)
+            observer.unobserve(entry.target)
           }
         })
       },
-      { threshold: 0.3, rootMargin: "0px 0px -20% 0px" },
+      { threshold: 0.05, rootMargin: "0px 0px -40px 0px" },
     )
 
     sectionsRef.current.forEach((section) => {
@@ -91,6 +93,53 @@ function HomeContent() {
 
     return () => observer.disconnect()
   }, [])
+
+  useEffect(() => {
+    let frameId = 0
+
+    const updateActiveSection = () => {
+      frameId = 0
+      const sections = sectionsRef.current.filter((el): el is HTMLElement => el !== null)
+      if (sections.length === 0) return
+
+      const reachedBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24
+      if (reachedBottom) {
+        const lastId = sections[sections.length - 1].id as SectionId
+        setActiveSection((prev) => (prev === lastId ? prev : lastId))
+        return
+      }
+
+      const activationLine = window.innerHeight * 0.35
+      let currentId = sections[0].id as SectionId
+
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= activationLine) {
+          currentId = section.id as SectionId
+        }
+      }
+
+      setActiveSection((prev) => (prev === currentId ? prev : currentId))
+    }
+
+    const handleScrollOrResize = () => {
+      if (frameId === 0) {
+        frameId = window.requestAnimationFrame(updateActiveSection)
+      }
+    }
+
+    updateActiveSection()
+    window.addEventListener("scroll", handleScrollOrResize, { passive: true })
+    window.addEventListener("resize", handleScrollOrResize, { passive: true })
+
+    return () => {
+      window.removeEventListener("scroll", handleScrollOrResize)
+      window.removeEventListener("resize", handleScrollOrResize)
+      if (frameId !== 0) {
+        window.cancelAnimationFrame(frameId)
+      }
+    }
+  }, [githubRepos.length])
 
   const toggleTheme = () => {
     const next = !isDark
@@ -132,17 +181,39 @@ function HomeContent() {
         </div>
       </header>
 
-      <nav className="fixed left-[max(2rem,calc(50%-32rem))] top-1/2 -translate-y-1/2 z-10 hidden lg:block">
-        <div className="flex flex-col gap-4">
-          {["intro", "work", "projects", "connect"].map((section) => (
-            <button
-              key={section}
-              onClick={() => document.getElementById(section)?.scrollIntoView({ behavior: "smooth" })}
-              className={`w-2 h-8 rounded-full transition-all duration-500 ${activeSection === section ? "bg-foreground" : "bg-muted-foreground/30 hover:bg-muted-foreground/60"
-                }`}
-              aria-label={`${t.navigateTo} ${section}`}
-            />
-          ))}
+      <nav
+        aria-label={t.sectionNavigation}
+        className="fixed left-[max(2rem,calc(50%-32rem))] top-1/2 -translate-y-1/2 z-10 hidden lg:block"
+      >
+        <div className="flex flex-col">
+          {SECTION_IDS.map((section) => {
+            const isActive = activeSection === section
+            const label = t.sections[section]
+            return (
+              <button
+                key={section}
+                type="button"
+                onClick={() => {
+                  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                  document.getElementById(section)?.scrollIntoView({
+                    behavior: prefersReducedMotion ? "auto" : "smooth",
+                  })
+                }}
+                className="group py-2 px-2 -mx-2 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label={`${t.navigateTo} ${label}`}
+                aria-current={isActive ? "location" : undefined}
+                title={label}
+              >
+                <span
+                  className={`block w-2 h-8 rounded-full transition-all duration-500 ${
+                    isActive
+                      ? "bg-foreground"
+                      : "bg-muted-foreground/30 group-hover:bg-muted-foreground/60"
+                  }`}
+                />
+              </button>
+            )
+          })}
         </div>
       </nav>
 

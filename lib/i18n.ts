@@ -75,6 +75,13 @@ export const translations = {
 
     // Navigation
     navigateTo: "Navigate to",
+    sectionNavigation: "Section navigation",
+    sections: {
+      intro: "Introduction",
+      work: "Professional Experience",
+      projects: "Featured Projects",
+      connect: "Let's Connect",
+    },
   },
   es: {
     // Header
@@ -150,6 +157,13 @@ export const translations = {
 
     // Navigation
     navigateTo: "Navegar a",
+    sectionNavigation: "Navegación de secciones",
+    sections: {
+      intro: "Introducción",
+      work: "Experiencia Profesional",
+      projects: "Proyectos Destacados",
+      connect: "Conectemos",
+    },
   },
 } as const
 

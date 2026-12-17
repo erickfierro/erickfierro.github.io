@@ -1,5 +1,12 @@
 [
   {
+    "name": "active-beacon",
+    "description": "Native macOS menu bar app & synced CLI (Swift 6) to keep your session active and prevent Microsoft Teams from going Away",
+    "url": "https://github.com/erickfierro/active-beacon",
+    "language": "Swift",
+    "updatedAt": "2026-12-17T03:17:43Z"
+  },
+  {
     "name": "goal-vault",
     "description": "A personal finance web app to create, track, and manage saving goals with real-time deposit and withdrawal logs",
     "url": "https://github.com/erickfierro/goal-vault",

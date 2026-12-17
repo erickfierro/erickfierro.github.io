@@ -54,6 +54,8 @@ function HomeContent() {
   const [activeSection, setActiveSection] = useState<SectionId>("intro")
   const [githubRepos, setGithubRepos] = useState<GitHubRepo[]>([])
   const sectionsRef = useRef<(HTMLElement | null)[]>([])
+  const scrollTargetRef = useRef<SectionId | null>(null)
+  const clearScrollLockRef = useRef<(() => void) | null>(null)
   const { t } = useLanguage()
 
   useEffect(() => {
@@ -99,6 +101,8 @@ function HomeContent() {
 
     const updateActiveSection = () => {
       frameId = 0
+      if (scrollTargetRef.current !== null) return
+
       const sections = sectionsRef.current.filter((el): el is HTMLElement => el !== null)
       if (sections.length === 0) return
 
@@ -128,18 +132,54 @@ function HomeContent() {
       }
     }
 
+    const clearProgrammaticScroll = () => {
+      clearScrollLockRef.current?.()
+    }
+
     updateActiveSection()
     window.addEventListener("scroll", handleScrollOrResize, { passive: true })
     window.addEventListener("resize", handleScrollOrResize, { passive: true })
+    window.addEventListener("wheel", clearProgrammaticScroll, { passive: true })
+    window.addEventListener("touchstart", clearProgrammaticScroll, { passive: true })
 
     return () => {
       window.removeEventListener("scroll", handleScrollOrResize)
       window.removeEventListener("resize", handleScrollOrResize)
+      window.removeEventListener("wheel", clearProgrammaticScroll)
+      window.removeEventListener("touchstart", clearProgrammaticScroll)
+      clearProgrammaticScroll()
       if (frameId !== 0) {
         window.cancelAnimationFrame(frameId)
       }
     }
   }, [githubRepos.length])
+
+  const navigateToSection = (section: SectionId) => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    clearScrollLockRef.current?.()
+    setActiveSection(section)
+
+    if (prefersReducedMotion) {
+      document.getElementById(section)?.scrollIntoView({ behavior: "auto" })
+      return
+    }
+
+    scrollTargetRef.current = section
+    document.getElementById(section)?.scrollIntoView({ behavior: "smooth" })
+
+    const clearLock = () => {
+      window.removeEventListener("scrollend", clearLock)
+      window.clearTimeout(timeoutId)
+      scrollTargetRef.current = null
+      if (clearScrollLockRef.current === clearLock) {
+        clearScrollLockRef.current = null
+      }
+    }
+
+    const timeoutId = window.setTimeout(clearLock, 1000)
+    clearScrollLockRef.current = clearLock
+    window.addEventListener("scrollend", clearLock, { once: true })
+  }
 
   const toggleTheme = () => {
     const next = !isDark
@@ -193,19 +233,14 @@ function HomeContent() {
               <button
                 key={section}
                 type="button"
-                onClick={() => {
-                  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-                  document.getElementById(section)?.scrollIntoView({
-                    behavior: prefersReducedMotion ? "auto" : "smooth",
-                  })
-                }}
+                onClick={() => navigateToSection(section)}
                 className="group py-2 px-2 -mx-2 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={`${t.navigateTo} ${label}`}
                 aria-current={isActive ? "location" : undefined}
                 title={label}
               >
                 <span
-                  className={`block w-2 h-8 rounded-full transition-all duration-500 ${
+                  className={`block w-2 h-8 rounded-full transition-colors duration-300 ${
                     isActive
                       ? "bg-foreground"
                       : "bg-muted-foreground/30 group-hover:bg-muted-foreground/60"

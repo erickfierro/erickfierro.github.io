@@ -1,10 +1,10 @@
 [
   {
     "name": "active-beacon",
-    "description": "Native macOS menu bar app & synced CLI (Swift 6) to keep your session active and prevent Microsoft Teams from going Away",
+    "description": "Native macOS menu bar app & synced CLI (Swift 6) to keep your session active",
     "url": "https://github.com/erickfierro/active-beacon",
     "language": "Swift",
-    "updatedAt": "2026-12-17T03:17:43Z"
+    "updatedAt": "2026-12-18T05:04:56Z"
   },
   {
     "name": "goal-vault",
